@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies and build
+**/node_modules/
+**/vendor/
+**/dist/
+**/dist-ssr/
+*.local
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Laravel generated files
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
+
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+
+/backend/storage/framework/cache/*
+!/backend/storage/framework/cache/.gitignore
+
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
