@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AdminButton, AdminFormSection } from './AdminUI'
+import { apiFetch } from '../utils/api'
 
 const emptyForm = {
   name: '',
@@ -29,7 +30,7 @@ export default function AdminProfileModal({ open, user, token, onClose, onSaved 
     setError('')
 
     try {
-      const response = await fetch('/api/admin/profile', {
+      const response = await apiFetch('/api/admin/profile', {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${token}`,

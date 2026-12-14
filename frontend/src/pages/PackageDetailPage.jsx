@@ -7,6 +7,7 @@ import { useCms } from '../context/useCms'
 import { faqs as fallbackFaqs, packageGalleries, packages as fallbackPackages } from '../data/travelData'
 import { normalizeActivity, normalizePackage } from '../utils/formatters'
 import { calculateTax, getPricingRules, resolveStayMultiplier } from '../utils/pricing'
+import { apiFetch } from '../utils/api'
 import Seo from '../components/Seo'
 
 const GALLERY_FALLBACKS = {
@@ -138,7 +139,7 @@ export default function PackageDetailPage({ openEnquiry, wishlist = [], toggleWi
     setPkg(fallback)
     setSelectedDuration(fallback.duration)
 
-    fetch(`/api/packages/${slug}`)
+    apiFetch(`/api/packages/${slug}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data) {
@@ -177,7 +178,7 @@ export default function PackageDetailPage({ openEnquiry, wishlist = [], toggleWi
   }, [slug, fallback])
 
   const loadReviewsPage = nextPage => {
-    fetch(`/api/packages/${slug}/reviews?page=${nextPage}&per_page=5`)
+    apiFetch(`/api/packages/${slug}/reviews?page=${nextPage}&per_page=5`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         setReviews(data.data || [])
@@ -400,7 +401,7 @@ export default function PackageDetailPage({ openEnquiry, wishlist = [], toggleWi
     setSubmittingReview(true)
     setReviewMsg('')
     try {
-      const response = await fetch('/api/reviews', {
+      const response = await apiFetch('/api/reviews', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -432,7 +433,7 @@ export default function PackageDetailPage({ openEnquiry, wishlist = [], toggleWi
     setSubmittingEnquiry(true)
     setEnquiryStatus({ type: '', message: '' })
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await apiFetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({

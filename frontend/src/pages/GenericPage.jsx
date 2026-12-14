@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import Icon from '../components/Icon'
 import { useCms } from '../context/useCms'
 import { getPageTemplateCopy, parseMiceOffers } from '../data/pageTemplateCopy'
+import { apiFetch } from '../utils/api'
 
 const staticPages = {
   mice: {
@@ -185,7 +186,7 @@ export default function GenericPage({ openEnquiry }) {
     setPage(staticPages[slug] || null)
     setPageLoadError('')
     setPageLoading(true)
-    fetch(`/api/cms/pages/${slug}`)
+    apiFetch(`/api/cms/pages/${slug}`)
       .then(response => {
         if (!response.ok) throw new Error(`CMS page request failed (${response.status}).`)
         return response.json()
@@ -210,7 +211,7 @@ export default function GenericPage({ openEnquiry }) {
     setContactStatus({ type: '', message: '' })
     setContactSubmitting(true)
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await apiFetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...contactForm, mode: 'enquiry', type: 'Contact Page' }),

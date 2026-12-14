@@ -12,6 +12,7 @@ import {
   serializeMiceOffers,
   serializePageContent,
 } from '../data/pageTemplateCopy'
+import { apiFetch } from '../utils/api'
 
 const emptyPage = {
   title: '', slug: '', kicker: '', description: '', content: '', image: '', template_data: {},
@@ -203,7 +204,7 @@ export default function CmsManager({ token, onToast }) {
     setLoading(true)
     setError('')
     try {
-      const response = await fetch('/api/admin/cms', { headers: headers() })
+      const response = await apiFetch('/api/admin/cms', { headers: headers() })
       const data = await response.json()
       if (!response.ok) throw new Error(errorMessage(data))
       setSettings(data.settings || {})
@@ -222,7 +223,7 @@ export default function CmsManager({ token, onToast }) {
     setMediaLoading(true)
     setMediaError('')
     try {
-      const response = await fetch(`/api/admin/media?${params}`, { headers: headers(), signal })
+      const response = await apiFetch(`/api/admin/media?${params}`, { headers: headers(), signal })
       const data = await response.json()
       if (!response.ok) throw new Error(errorMessage(data))
       setMedia(data.data || [])
@@ -238,7 +239,7 @@ export default function CmsManager({ token, onToast }) {
 
   const loadSectionPackages = useCallback(async () => {
     try {
-      const response = await fetch('/api/admin/packages?per_page=100', { headers: headers() })
+      const response = await apiFetch('/api/admin/packages?per_page=100', { headers: headers() })
       const data = await response.json()
       if (!response.ok) throw new Error(errorMessage(data))
       setSectionPackages(data.data || [])
@@ -266,7 +267,7 @@ export default function CmsManager({ token, onToast }) {
     setSaving(true)
     setError('')
     try {
-      const response = await fetch('/api/admin/cms/settings', {
+      const response = await apiFetch('/api/admin/cms/settings', {
         method: 'PUT',
         headers: { ...headers(), 'Content-Type': 'application/json' },
         body: JSON.stringify(settings),
@@ -288,7 +289,7 @@ export default function CmsManager({ token, onToast }) {
     setSaving(true)
     setError('')
     try {
-      const response = await fetch(editingPage ? `/api/admin/cms/pages/${editingPage.id}` : '/api/admin/cms/pages', {
+      const response = await apiFetch(editingPage ? `/api/admin/cms/pages/${editingPage.id}` : '/api/admin/cms/pages', {
         method: editingPage ? 'PUT' : 'POST',
         headers: { ...headers(), 'Content-Type': 'application/json' },
         body: JSON.stringify(pageForm),
@@ -313,7 +314,7 @@ export default function CmsManager({ token, onToast }) {
     setSaving(true)
     setError('')
     try {
-      const response = await fetch(editingSection ? `/api/admin/cms/sections/${editingSection.id}` : '/api/admin/cms/sections', {
+      const response = await apiFetch(editingSection ? `/api/admin/cms/sections/${editingSection.id}` : '/api/admin/cms/sections', {
         method: editingSection ? 'PUT' : 'POST',
         headers: { ...headers(), 'Content-Type': 'application/json' },
         body: JSON.stringify(sectionForm),
@@ -339,7 +340,7 @@ export default function CmsManager({ token, onToast }) {
     setPendingConfirm(null)
 
     if (kind === 'media') {
-      const response = await fetch(`/api/admin/media/${item.id}`, { method: 'DELETE', headers: headers() })
+      const response = await apiFetch(`/api/admin/media/${item.id}`, { method: 'DELETE', headers: headers() })
       if (response.ok) {
         await loadMedia()
         onToast('Media deleted.')
@@ -349,7 +350,7 @@ export default function CmsManager({ token, onToast }) {
       return
     }
 
-    const response = await fetch(`/api/admin/cms/${kind}/${item.id}`, { method: 'DELETE', headers: headers() })
+    const response = await apiFetch(`/api/admin/cms/${kind}/${item.id}`, { method: 'DELETE', headers: headers() })
     if (response.ok) {
       await load()
       refreshCms()
@@ -368,7 +369,7 @@ export default function CmsManager({ token, onToast }) {
     form.append('file', file)
     form.append('alt_text', file.name.replace(/\.[^.]+$/, '').replaceAll('-', ' '))
     try {
-      const response = await fetch('/api/admin/media', { method: 'POST', headers: headers(), body: form })
+      const response = await apiFetch('/api/admin/media', { method: 'POST', headers: headers(), body: form })
       const data = await response.json()
       if (!response.ok) throw new Error(errorMessage(data))
       await loadMedia()
@@ -392,7 +393,7 @@ export default function CmsManager({ token, onToast }) {
     reordered.splice(nextIndex, 0, selected)
 
     const items = reordered.map((section, sortOrder) => ({ id: section.id, sort_order: sortOrder + 1 }))
-    const response = await fetch('/api/admin/cms/sections/reorder', {
+    const response = await apiFetch('/api/admin/cms/sections/reorder', {
       method: 'POST',
       headers: { ...headers(), 'Content-Type': 'application/json' },
       body: JSON.stringify({ items }),
@@ -870,7 +871,7 @@ export default function CmsManager({ token, onToast }) {
                   aria-label={`Alt text for ${item.name}`}
                   placeholder="Alt text..."
                   onBlur={async event => {
-                    await fetch(`/api/admin/media/${item.id}`, { method: 'PUT', headers: { ...headers(), 'Content-Type': 'application/json' }, body: JSON.stringify({ alt_text: event.target.value }) })
+                    await apiFetch(`/api/admin/media/${item.id}`, { method: 'PUT', headers: { ...headers(), 'Content-Type': 'application/json' }, body: JSON.stringify({ alt_text: event.target.value }) })
                     onToast('Alt text updated.')
                   }}
                 />

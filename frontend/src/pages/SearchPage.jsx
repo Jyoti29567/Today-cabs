@@ -5,6 +5,7 @@ import PackageCard from '../components/PackageCard'
 import Pagination from '../components/Pagination'
 import { SkeletonCards } from '../components/Skeleton'
 import { normalizeActivity, normalizePackage } from '../utils/formatters'
+import { apiFetch } from '../utils/api'
 
 const PER_PAGE = 6
 
@@ -29,7 +30,7 @@ export default function SearchPage({ wishlist, toggleWishlist, openEnquiry }) {
   }, [params])
 
   useEffect(() => {
-    fetch('/api/destinations?region=India')
+    apiFetch('/api/destinations?region=India')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setDestinations(data.data)
@@ -51,7 +52,7 @@ export default function SearchPage({ wishlist, toggleWishlist, openEnquiry }) {
 
     if (activeTab === 'activities') {
       apiParams.set('max_price', String(Math.min(maxPrice, 15000)))
-      fetch(`/api/activities?${apiParams.toString()}`)
+      apiFetch(`/api/activities?${apiParams.toString()}`)
         .then(r => (r.ok ? r.json() : Promise.reject()))
         .then(data => {
           if (!active) return
@@ -73,7 +74,7 @@ export default function SearchPage({ wishlist, toggleWishlist, openEnquiry }) {
       apiParams.set('max_price', String(maxPrice))
       if (duration) apiParams.set('duration', duration)
       if (category) apiParams.set('category', category)
-      fetch(`/api/packages?${apiParams.toString()}`)
+      apiFetch(`/api/packages?${apiParams.toString()}`)
         .then(r => (r.ok ? r.json() : Promise.reject()))
         .then(data => {
           if (!active) return

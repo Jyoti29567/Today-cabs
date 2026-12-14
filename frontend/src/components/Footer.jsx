@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
 import { useCms } from '../context/useCms'
+import { apiFetch } from '../utils/api'
 
 const defaultFooterGroups = {
   footer_company: [
@@ -47,7 +48,7 @@ export default function Footer() {
     if (!email.trim()) return
     setStatus('sending')
     try {
-      const response = await fetch('/api/newsletter', {
+      const response = await apiFetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email }),

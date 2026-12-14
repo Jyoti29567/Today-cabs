@@ -6,6 +6,7 @@ import { packages as fallbackPackages } from '../data/travelData'
 import { normalizeActivity, normalizePackage } from '../utils/formatters'
 import { calculateTax, getPricingRules, resolveStayMultiplier } from '../utils/pricing'
 import { LoadingStatus } from '../components/Skeleton'
+import { apiFetch } from '../utils/api'
 
 function getDefaultFutureDate(days = 14) {
   const d = new Date()
@@ -79,7 +80,7 @@ export default function CheckoutPage({ openAuth }) {
     let active = true
     setLoadingItem(true)
     const endpoint = isActivity ? `/api/activities/${slug}` : `/api/packages/${slug}`
-    fetch(endpoint)
+    apiFetch(endpoint)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (!active) return
@@ -125,7 +126,7 @@ export default function CheckoutPage({ openAuth }) {
       return
     }
     try {
-      const response = await fetch('/api/coupons/validate', {
+      const response = await apiFetch('/api/coupons/validate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ code, subtotal }),
@@ -159,7 +160,7 @@ export default function CheckoutPage({ openAuth }) {
     }
     setSubmitting(true)
     try {
-      const response = await fetch('/api/bookings', {
+      const response = await apiFetch('/api/bookings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

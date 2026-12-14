@@ -4,6 +4,7 @@ import Pagination from '../components/Pagination'
 import { SkeletonCards } from '../components/Skeleton'
 import { destinations as fallbackDestinations } from '../data/travelData'
 import { normalizeActivity } from '../utils/formatters'
+import { apiFetch } from '../utils/api'
 
 const PER_PAGE = 6
 
@@ -21,7 +22,7 @@ export default function ActivitiesPage({ openEnquiry }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/api/destinations?region=India')
+    apiFetch('/api/destinations?region=India')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setDestinations(data.data)
@@ -41,7 +42,7 @@ export default function ActivitiesPage({ openEnquiry }) {
     if (query.trim()) params.set('q', query.trim())
     if (selectedDest) params.set('destination', selectedDest)
 
-    fetch(`/api/activities?${params.toString()}`)
+    apiFetch(`/api/activities?${params.toString()}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (!active) return

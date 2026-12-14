@@ -16,6 +16,7 @@ import {
   AdminStatusBadge,
 } from '../components/AdminUI'
 import CmsManager from '../components/CmsManager'
+import { apiFetch } from '../utils/api'
 
 const navItems = [
   ['Dashboard', 'grid', 'Overview'],
@@ -184,7 +185,7 @@ export default function AdminDashboard() {
     if (!token) return
     setDashboardLoading(true)
     setDashboardError('')
-    fetch('/api/admin/dashboard', { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } })
+    apiFetch('/api/admin/dashboard', { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } })
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         setDashboard(data.data)
@@ -199,11 +200,11 @@ export default function AdminDashboard() {
 
   const loadLookups = useCallback(() => {
     if (!token) return
-    fetch('/api/destinations?region=India')
+    apiFetch('/api/destinations?region=India')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(d => setAllDestinations(d.data || []))
       .catch(() => {})
-    fetch('/api/categories')
+    apiFetch('/api/categories')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(d => setAllCategories(d.data || []))
       .catch(() => {})
@@ -216,7 +217,7 @@ export default function AdminDashboard() {
     const params = new URLSearchParams({ per_page: '8', page: String(targetPage) })
     if (q.trim()) params.set('q', q.trim())
     if (statusVal) params.set('status', statusVal)
-    fetch(`/api/admin/${resource}?${params.toString()}`, {
+    apiFetch(`/api/admin/${resource}?${params.toString()}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
     })
       .then(r => (r.ok ? r.json() : Promise.reject()))
@@ -240,7 +241,7 @@ export default function AdminDashboard() {
   const loadSettings = useCallback(() => {
     if (!token) return
     setSettingsLoading(true)
-    fetch('/api/admin/settings', {
+    apiFetch('/api/admin/settings', {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
     })
       .then(r => (r.ok ? r.json() : Promise.reject()))
@@ -278,7 +279,7 @@ export default function AdminDashboard() {
     event.preventDefault()
     setSettingsSaving(true)
     try {
-      const response = await fetch('/api/admin/settings', {
+      const response = await apiFetch('/api/admin/settings', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -302,7 +303,7 @@ export default function AdminDashboard() {
   const deleteRecord = async id => {
     const resource = resourceMap[active]
     if (!resource || !token) return
-    const response = await fetch(`/api/admin/${resource}/${id}`, {
+    const response = await apiFetch(`/api/admin/${resource}/${id}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
     })
@@ -319,7 +320,7 @@ export default function AdminDashboard() {
 
   const quickToggle = async (resource, id, patch, msg) => {
     if (!token) return
-    const response = await fetch(`/api/admin/${resource}/${id}`, {
+    const response = await apiFetch(`/api/admin/${resource}/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, Accept: 'application/json' },
       body: JSON.stringify(patch),
@@ -340,7 +341,7 @@ export default function AdminDashboard() {
       const params = new URLSearchParams()
       if (searchQ.trim()) params.set('q', searchQ.trim())
       if (statusFilter) params.set('status', statusFilter)
-      const response = await fetch(`/api/admin/exports/${resource}?${params.toString()}`, {
+      const response = await apiFetch(`/api/admin/exports/${resource}?${params.toString()}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'text/csv' },
       })
       if (!response.ok) {

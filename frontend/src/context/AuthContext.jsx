@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AuthContext } from './AuthContextStore'
+import { apiFetch } from '../utils/api'
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('todaycabs-token') || '')
@@ -33,7 +34,7 @@ export function AuthProvider({ children }) {
       return
     }
     try {
-      const response = await fetch('/api/auth/me', {
+      const response = await apiFetch('/api/auth/me', {
         headers: { Authorization: `Bearer ${activeToken}`, Accept: 'application/json' },
       })
       if (!response.ok) {
@@ -59,7 +60,7 @@ export function AuthProvider({ children }) {
     const activeToken = localStorage.getItem('todaycabs-token')
     if (activeToken) {
       try {
-        await fetch('/api/auth/logout', {
+        await apiFetch('/api/auth/logout', {
           method: 'POST',
           headers: { Authorization: `Bearer ${activeToken}`, Accept: 'application/json' },
         })

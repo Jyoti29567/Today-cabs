@@ -4,6 +4,7 @@ import Pagination from '../components/Pagination'
 import { SkeletonCards } from '../components/Skeleton'
 import { destinations as fallbackDestinations } from '../data/travelData'
 import { normalizeDestination } from '../utils/formatters'
+import { apiFetch } from '../utils/api'
 
 const PER_PAGE = 6
 
@@ -28,7 +29,7 @@ export default function DestinationListPage() {
     })
     if (query.trim()) params.set('q', query.trim())
 
-    fetch(`/api/destinations?${params.toString()}`)
+    apiFetch(`/api/destinations?${params.toString()}`)
       .then(response => (response.ok ? response.json() : Promise.reject(new Error('Could not load destinations'))))
       .then(data => {
         if (data.data) {

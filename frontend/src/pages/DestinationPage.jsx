@@ -5,6 +5,7 @@ import PackageCard from '../components/PackageCard'
 import Pagination from '../components/Pagination'
 import { SkeletonCards } from '../components/Skeleton'
 import { normalizeActivity, normalizeDestination, normalizePackage } from '../utils/formatters'
+import { apiFetch } from '../utils/api'
 import Seo from '../components/Seo'
 
 const PER_PAGE = 6
@@ -24,7 +25,7 @@ export default function DestinationPage({ wishlist, toggleWishlist, openEnquiry 
   useEffect(() => {
     let active = true
     setLoading(true)
-    fetch(`/api/destinations/${slug}?page=${page}&per_page=${PER_PAGE}`)
+    apiFetch(`/api/destinations/${slug}?page=${page}&per_page=${PER_PAGE}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (!active) return

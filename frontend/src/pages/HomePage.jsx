@@ -10,6 +10,7 @@ import {
   faqs as fallbackFaqs,
 } from '../data/travelData'
 import { normalizeActivity, normalizePackage } from '../utils/formatters'
+import { apiFetch } from '../utils/api'
 import { useCms } from '../context/useCms'
 import Seo from '../components/Seo'
 
@@ -200,7 +201,7 @@ export default function HomePage({ wishlist, toggleWishlist, openCallback, openE
   const [supportChatVisible, setSupportChatVisible] = useState(false)
 
   useEffect(() => {
-    fetch('/api/packages?region=India&per_page=100')
+    apiFetch('/api/packages?region=India&per_page=100')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         const domesticPackages = (data.data || []).filter(
@@ -212,7 +213,7 @@ export default function HomePage({ wishlist, toggleWishlist, openCallback, openE
       })
       .catch(() => setLoadError(true))
 
-    fetch('/api/activities?per_page=4')
+    apiFetch('/api/activities?per_page=4')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) {
@@ -221,49 +222,49 @@ export default function HomePage({ wishlist, toggleWishlist, openCallback, openE
       })
       .catch(() => {})
 
-    fetch('/api/blogs?per_page=3')
+    apiFetch('/api/blogs?per_page=3')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setLiveBlogs(data.data)
       })
       .catch(() => {})
 
-    fetch('/api/testimonials')
+    apiFetch('/api/testimonials')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setLiveTestimonials(data.data)
       })
       .catch(() => {})
 
-    fetch('/api/faqs')
+    apiFetch('/api/faqs')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setLiveFaqs(data.data)
       })
       .catch(() => {})
 
-    fetch('/api/banners')
+    apiFetch('/api/banners')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setLiveBanners(data.data)
       })
       .catch(() => {})
 
-    fetch('/api/categories')
+    apiFetch('/api/categories')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setLiveCategories(data.data)
       })
       .catch(() => {})
 
-    fetch('/api/destinations?region=India')
+    apiFetch('/api/destinations?region=India')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setLiveDestinations(data.data)
       })
       .catch(() => {})
 
-    fetch('/api/settings')
+    apiFetch('/api/settings')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data) setLiveSettings(current => ({ ...current, ...data.data }))

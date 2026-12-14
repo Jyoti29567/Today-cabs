@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiFetch } from '../utils/api'
 
 function getTodayDate() {
   const today = new Date()
@@ -25,7 +26,7 @@ export default function EnquiryModal({ open, title, mode, onClose }) {
     setStatus('sending')
     setError('')
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await apiFetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...form, travel_date: form.travel_date || null, mode }),

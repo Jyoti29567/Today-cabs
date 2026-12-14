@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import Pagination from '../components/Pagination'
 import { LoadingStatus, SkeletonCards } from '../components/Skeleton'
 import Seo from '../components/Seo'
+import { apiFetch } from '../utils/api'
 
 const PER_PAGE = 6
 
@@ -19,7 +20,7 @@ export function BlogListPage() {
     setLoading(true)
     const params = new URLSearchParams({ per_page: String(PER_PAGE), page: String(page) })
     if (query.trim()) params.set('q', query.trim())
-    fetch(`/api/blogs?${params.toString()}`)
+    apiFetch(`/api/blogs?${params.toString()}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (!active) return
@@ -106,7 +107,7 @@ export function BlogDetailPage() {
 
   useEffect(() => {
     setLoading(true)
-    fetch(`/api/blogs/${slug}`)
+    apiFetch(`/api/blogs/${slug}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         setBlog(data.data || null)

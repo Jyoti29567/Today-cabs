@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Icon from './Icon'
 import { Skeleton } from './Skeleton'
+import { apiFetch } from '../utils/api'
 
 export function MediaPickerModal({ open, token, onClose, onSelect }) {
   const [items, setItems] = useState([])
@@ -16,7 +17,7 @@ export function MediaPickerModal({ open, token, onClose, onSelect }) {
     try {
       const params = new URLSearchParams({ per_page: '32' })
       if (searchQuery.trim()) params.set('q', searchQuery.trim())
-      const response = await fetch(`/api/admin/media?${params}`, {
+      const response = await apiFetch(`/api/admin/media?${params}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
         signal,
       })
@@ -53,7 +54,7 @@ export function MediaPickerModal({ open, token, onClose, onSelect }) {
     form.append('file', file)
     form.append('alt_text', file.name.replace(/\.[^.]+$/, '').replaceAll('-', ' '))
     try {
-      const response = await fetch('/api/admin/media', {
+      const response = await apiFetch('/api/admin/media', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
         body: form,

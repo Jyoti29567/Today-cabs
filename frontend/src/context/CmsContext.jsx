@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CmsContext } from './CmsContextStore'
+import { apiFetch } from '../utils/api'
 
 export function CmsProvider({ children }) {
   const [cms, setCms] = useState({ settings: {}, sections: [], saleCoupon: null, loading: true })
 
   const loadCms = useCallback(() => {
-    fetch('/api/cms')
+    apiFetch('/api/cms')
       .then(response => (response.ok ? response.json() : Promise.reject()))
       .then(data => {
         const nextSettings = data.settings || {}

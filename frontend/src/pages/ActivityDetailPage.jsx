@@ -4,6 +4,7 @@ import { useCms } from '../context/useCms'
 import { LoadingStatus } from '../components/Skeleton'
 import { normalizeActivity } from '../utils/formatters'
 import { calculateTax, getPricingRules } from '../utils/pricing'
+import { apiFetch } from '../utils/api'
 import Seo from '../components/Seo'
 
 export default function ActivityDetailPage({ openEnquiry }) {
@@ -29,7 +30,7 @@ export default function ActivityDetailPage({ openEnquiry }) {
 
   useEffect(() => {
     setLoading(true)
-    fetch(`/api/activities/${slug}`)
+    apiFetch(`/api/activities/${slug}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data) setActivity(normalizeActivity(data.data))

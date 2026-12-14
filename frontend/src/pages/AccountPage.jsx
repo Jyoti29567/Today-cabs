@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import Pagination from '../components/Pagination'
 import { SkeletonCards } from '../components/Skeleton'
 import { useAuth } from '../context/useAuth'
+import { apiFetch } from '../utils/api'
 import Icon from '../components/Icon'
 
 const PER_PAGE = 6
@@ -49,7 +50,7 @@ export default function AccountPage() {
     if (!token) return
     setBookingsLoading(true)
     try {
-      const response = await fetch(`/api/my-bookings?page=${targetPage}&per_page=${PER_PAGE}`, {
+      const response = await apiFetch(`/api/my-bookings?page=${targetPage}&per_page=${PER_PAGE}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       })
       if (!response.ok) throw new Error('Unable to load bookings')
@@ -76,7 +77,7 @@ export default function AccountPage() {
 
   useEffect(() => {
     if (isConfirmation && !confirmedBooking && token && confirmationRef) {
-      fetch(`/api/my-bookings/${confirmationRef}`, {
+      apiFetch(`/api/my-bookings/${confirmationRef}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       })
         .then(r => (r.ok ? r.json() : Promise.reject()))
@@ -94,7 +95,7 @@ export default function AccountPage() {
     try {
       const endpoint = tab === 'register' ? '/api/auth/register' : '/api/auth/login'
       const payload = tab === 'register' ? form : { email: form.email, password: form.password }
-      const response = await fetch(endpoint, {
+      const response = await apiFetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
@@ -117,7 +118,7 @@ export default function AccountPage() {
     event.preventDefault()
     setProfileMsg('')
     try {
-      const response = await fetch('/api/auth/me', {
+      const response = await apiFetch('/api/auth/me', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -138,7 +139,7 @@ export default function AccountPage() {
   const cancelBooking = async reference => {
     if (!token) return
     try {
-      const response = await fetch(`/api/my-bookings/${reference}/cancel`, {
+      const response = await apiFetch(`/api/my-bookings/${reference}/cancel`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       })

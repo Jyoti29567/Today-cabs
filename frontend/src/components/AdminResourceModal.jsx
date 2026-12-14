@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AdminButton, AdminConfirmDialog, AdminFormSection, AdminStatusBadge, AdminSummaryGrid } from './AdminUI'
 import { MediaUrlField } from './MediaPickerModal'
 import Icon from './Icon'
+import { apiFetch } from '../utils/api'
 
 function toLines(val) {
   if (Array.isArray(val)) return val.join('\n')
@@ -192,7 +193,7 @@ export default function AdminResourceModal({
     if (!open || section !== 'Customers' || !record?.id) return undefined
 
     let active = true
-    fetch(`/api/admin/customers/${record.id}`, {
+    apiFetch(`/api/admin/customers/${record.id}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
     })
       .then(async response => {
@@ -221,13 +222,13 @@ export default function AdminResourceModal({
 
   const refreshPackageSubItems = async packageId => {
     const [dayRes, imgRes, departureRes] = await Promise.all([
-      fetch(`/api/admin/itineraries?package_id=${packageId}&per_page=50`, {
+      apiFetch(`/api/admin/itineraries?package_id=${packageId}&per_page=50`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       }),
-      fetch(`/api/admin/package_images?package_id=${packageId}&per_page=50`, {
+      apiFetch(`/api/admin/package_images?package_id=${packageId}&per_page=50`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       }),
-      fetch(`/api/admin/departure_dates?package_id=${packageId}&per_page=50`, {
+      apiFetch(`/api/admin/departure_dates?package_id=${packageId}&per_page=50`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       }),
     ])
@@ -257,7 +258,7 @@ export default function AdminResourceModal({
     try {
       const url = editingDayId ? `/api/admin/itineraries/${editingDayId}` : '/api/admin/itineraries'
       const method = editingDayId ? 'PUT' : 'POST'
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ ...dayForm, package_id: record.id }),
@@ -275,7 +276,7 @@ export default function AdminResourceModal({
   const handleDeleteDay = async id => {
     setSubSaving(true)
     try {
-      await fetch(`/api/admin/itineraries/${id}`, {
+      await apiFetch(`/api/admin/itineraries/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       })
@@ -293,7 +294,7 @@ export default function AdminResourceModal({
     setSubSaving(true)
     setError('')
     try {
-      const response = await fetch('/api/admin/package_images', {
+      const response = await apiFetch('/api/admin/package_images', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ ...newImage, package_id: record.id, sort_order: gallery.length + 1 }),
@@ -311,7 +312,7 @@ export default function AdminResourceModal({
   const handleDeleteGalleryImage = async id => {
     setSubSaving(true)
     try {
-      await fetch(`/api/admin/package_images/${id}`, {
+      await apiFetch(`/api/admin/package_images/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       })
@@ -336,7 +337,7 @@ export default function AdminResourceModal({
         total_seats: Number(departureForm.total_seats),
         available_seats: Number(departureForm.available_seats),
       }
-      const response = await fetch(
+      const response = await apiFetch(
         editingDepartureId ? `/api/admin/departure_dates/${editingDepartureId}` : '/api/admin/departure_dates',
         {
           method: editingDepartureId ? 'PUT' : 'POST',
@@ -364,7 +365,7 @@ export default function AdminResourceModal({
     setSubSaving(true)
     setError('')
     try {
-      const response = await fetch(`/api/admin/departure_dates/${pendingDepartureDelete.id}`, {
+      const response = await apiFetch(`/api/admin/departure_dates/${pendingDepartureDelete.id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
       })
@@ -385,7 +386,7 @@ export default function AdminResourceModal({
     setSubSaving(true)
     setError('')
     try {
-      const response = await fetch(`/api/admin/departure_dates/${departure.id}`, {
+      const response = await apiFetch(`/api/admin/departure_dates/${departure.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
@@ -454,7 +455,7 @@ export default function AdminResourceModal({
         )
       }
 
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',
@@ -482,7 +483,7 @@ export default function AdminResourceModal({
     setMarkingContacted(true)
     setContactStatusError('')
     try {
-      const response = await fetch(`/api/admin/enquiries/${record.id}`, {
+      const response = await apiFetch(`/api/admin/enquiries/${record.id}`, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -510,7 +511,7 @@ export default function AdminResourceModal({
     setSendingCustomerMessage(true)
     setCustomerMessageFeedback(null)
     try {
-      const response = await fetch(`/api/admin/enquiries/${record.id}/email`, {
+      const response = await apiFetch(`/api/admin/enquiries/${record.id}/email`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,

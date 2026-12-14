@@ -6,6 +6,7 @@ import { SkeletonCards } from '../components/Skeleton'
 import { destinations as fallbackDestinations, packages as fallbackPackages } from '../data/travelData'
 import { normalizePackage } from '../utils/formatters'
 import Icon from '../components/Icon'
+import { apiFetch } from '../utils/api'
 
 const PER_PAGE = 6
 
@@ -48,7 +49,7 @@ export default function PackageListPage({ wishlist = [], toggleWishlist, openEnq
   }, [routeCategory])
 
   useEffect(() => {
-    fetch('/api/destinations?region=India')
+    apiFetch('/api/destinations?region=India')
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (data.data?.length) setDestinations(data.data)
@@ -78,7 +79,7 @@ export default function PackageListPage({ wishlist = [], toggleWishlist, openEnq
       if (minRating) query.set('min_rating', minRating)
       if (selectedDest) query.set('destination', selectedDest)
 
-      fetch(`/api/packages?${query.toString()}`)
+      apiFetch(`/api/packages?${query.toString()}`)
         .then(r => (r.ok ? r.json() : Promise.reject()))
         .then(data => {
           if (!active) return
@@ -113,7 +114,7 @@ export default function PackageListPage({ wishlist = [], toggleWishlist, openEnq
     if (duration) query.set('duration', duration)
     if (minRating) query.set('min_rating', minRating)
 
-    fetch(`/api/packages?${query.toString()}`)
+    apiFetch(`/api/packages?${query.toString()}`)
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(data => {
         if (!active) return

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../context/useAuth'
+import { apiFetch } from '../utils/api'
 
 export default function AuthModal({ open, initialTab = 'login', onClose }) {
   const { saveAuth } = useAuth()
@@ -25,7 +26,7 @@ export default function AuthModal({ open, initialTab = 'login', onClose }) {
     try {
       const endpoint = tab === 'register' ? '/api/auth/register' : '/api/auth/login'
       const payload = tab === 'register' ? form : { email: form.email, password: form.password }
-      const response = await fetch(endpoint, {
+      const response = await apiFetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),

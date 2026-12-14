@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
+import { apiFetch } from '../utils/api'
 
 export default function AdminLogin() {
   const navigate = useNavigate()
@@ -14,7 +15,7 @@ export default function AdminLogin() {
     setLoading(true)
     setError('')
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(form),
